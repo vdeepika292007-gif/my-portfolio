@@ -93,7 +93,7 @@ async function until(expression, timeout = 45000) {
     };
   ` });
   await command('Page.navigate', { url: base + '__fixture.html' });
-  await until('document.querySelectorAll(".deepika-project-card").length === 5');
+  await until('document.querySelectorAll(".deepika-project-card").length === 7');
   await delay(400);
   assert.deepEqual(await evaluate('window.__observerLoops'), [], 'An observer repeatedly triggered itself during delayed mounting');
   assert.equal(await evaluate('document.querySelectorAll(".deepika-internship-card").length'), 1);
@@ -106,9 +106,15 @@ async function until(expression, timeout = 45000) {
   await delay(300);
   assert.equal(await evaluate('window.firstCard === document.querySelector(".deepika-project-card")'), true, 'Unrelated changes must preserve cards and handlers');
   assert.equal(await evaluate('document.querySelector("#projectSearchInput").value'), 'MindVault');
-  assert.equal(await evaluate('[...document.querySelectorAll(".projectBlock")].filter(el => !el.parentElement.closest(".projectBlock")).slice(0,5).filter(el => el.style.display !== "none").length'), 1);
+  const visibleTitles = () => evaluate('[...document.querySelectorAll(".deepika-project-card:not([hidden]) .deepika-card-title")].map(el => el.textContent)');
+  assert.deepEqual(await visibleTitles(), ['MindVault']);
+  await evaluate('document.querySelector("#clearSearchBtn").click(); document.querySelector(\`[data-filter="Full-Stack Web"]\`).click()');
+  assert.deepEqual(await visibleTitles(), ['FreshLoop', 'MediTwin', 'Campus Placement Management System']);
+  assert.equal(await evaluate('document.querySelector("#project-card-0 .deepika-btn-demo").href'), 'https://freshloop-app.vercel.app/');
+  await evaluate('document.querySelector("#filterOnlyDemosBtn").click()');
+  assert.deepEqual(await visibleTitles(), ['Heart Disease Prediction', 'Code Debug Game']);
   await evaluate('mountFixture()');
-  await until('document.querySelectorAll(".deepika-project-card").length === 5 && !!document.querySelector(".navbar-clean-actions")');
+  await until('document.querySelectorAll(".deepika-project-card").length === 7 && !!document.querySelector(".navbar-clean-actions")');
   await delay(300);
   assert.deepEqual(await evaluate('window.__observerLoops'), [], 'Route remounting must not restart the loop');
   await command('Emulation.setDeviceMetricsOverride', {width:390,height:844,deviceScaleFactor:1,mobile:true});
@@ -126,7 +132,7 @@ async function until(expression, timeout = 45000) {
   await command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
   errors.length = 0; failedRequests.length = 0;
   await command('Page.navigate', { url: remote || base });
-  await until(`document.querySelectorAll('.deepika-project-card').length === 5 && (() => {
+  await until(`document.querySelectorAll('.deepika-project-card').length === 7 && (() => {
     const loader = document.querySelector('.loaderBlock');
     if (!loader) return true;
     const style = getComputedStyle(loader);
@@ -134,8 +140,8 @@ async function until(expression, timeout = 45000) {
   })()`, 90000);
   await delay(1500);
   const state = await evaluate(`({ title: document.title, loops: window.__observerLoops, cards: document.querySelectorAll('.deepika-project-card').length, status: window.__DEEPIKA_3D_STATUS?.state, canonical: document.querySelector('link[rel=canonical]')?.href, image: document.querySelector('meta[property="og:image"]')?.content })`);
-  assert.match(state.title, /Deepika/); assert.deepEqual(state.loops, []); assert.equal(state.cards, 5);
-  assert.deepEqual(await evaluate('[...document.querySelectorAll(".deepika-project-card .deepika-card-title")].map(el => el.textContent)'), ['MindVault', 'Multi Vault', 'Campus Placement Management System', 'Heart Disease Prediction', 'Code Debug Game']);
+  assert.match(state.title, /Deepika/); assert.deepEqual(state.loops, []); assert.equal(state.cards, 7);
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".deepika-project-card .deepika-card-title")].map(el => el.textContent)'), ['FreshLoop', 'MediTwin', 'MindVault', 'Multi Vault', 'Campus Placement Management System', 'Heart Disease Prediction', 'Code Debug Game']);
   assert.ok(!state.canonical.includes('github.com/')); assert.ok(!state.image.includes('github.com/'));
   await evaluate('window.__heartbeat = 0; window.__heartbeatTimer = setInterval(() => window.__heartbeat++, 50)');
   await delay(700);
@@ -147,7 +153,7 @@ async function until(expression, timeout = 45000) {
   await evaluate('location.hash = "#/about"');
   await until('document.title === "About - Deepika V" && !document.querySelector(".pageTransitionOverlay") && document.querySelectorAll(".deepika-project-card").length === 0 && !!document.querySelector(".navbar-clean-actions")');
   await evaluate('location.hash = "#/"');
-  await until('document.querySelectorAll(".deepika-project-card").length === 5 && document.title.includes("Portfolio") && !document.querySelector(".pageTransitionOverlay")');
+  await until('document.querySelectorAll(".deepika-project-card").length === 7 && document.title.includes("Portfolio") && !document.querySelector(".pageTransitionOverlay")');
   console.log('APP_STATE', JSON.stringify(state));
   console.log('RUNTIME_ERRORS', JSON.stringify(errors));
   console.log('FAILED_REQUESTS', JSON.stringify(failedRequests));

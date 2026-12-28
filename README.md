@@ -38,13 +38,15 @@ Live Website: **[https://vdeepika292007-gif.github.io/my-portfolio/](https://vde
    - Categorized by Languages, Web Development, Machine Learning & Data, Tools & Platforms, and Databases.
    - Dynamic tab filtering (*All*, *Languages*, *Web*, *Data & ML*, *Tools*).
 6. **Featured Projects**:
-   - 5 projects with category filters (*All*, *Data Science & ML*, *Full-Stack / Web*, *Interactive*):
-     1. Heart Disease Prediction System (ML / Scikit-Learn)
-     2. Code Debug Game (Interactive JavaScript / Web)
-     3. Campus Placement Management System (Python / SQL / Web)
-     4. MindVault (Personal Knowledge Base)
-     5. Multi-Vault (Multi-category Secure Store)
-   - Live repository and documentation links for each project.
+   - Seven projects in a carousel with search and category filters.
+     1. FreshLoop (React, TypeScript, Express, and MongoDB) · [Live app](https://freshloop-app.vercel.app/)
+     2. MediTwin (React, TypeScript, FastAPI, and PostgreSQL)
+     3. MindVault (PHP and MySQL)
+     4. Multi Vault (React, Express, and MongoDB)
+     5. Campus Placement Management System (Next.js, TypeScript, Prisma, and PostgreSQL)
+     6. Heart Disease Prediction (Python, Flask, and scikit-learn)
+     7. Code Debug Game (Python, Streamlit, and SQLite)
+   - Each card links to its public GitHub repository.
 7. **Experience**:
    - Data Science & Analytics Internship at **Future Interns** (Sep 2026 – Oct 2026).
    - Detailed breakdown of 3 projects:
