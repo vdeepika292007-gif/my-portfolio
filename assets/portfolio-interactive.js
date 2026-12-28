@@ -2,15 +2,74 @@
  * ==========================================================================
  * Deepika V Portfolio - Core Interactive Engine
  * Strictly HTML5, CSS3, Vanilla JavaScript, Bootstrap 5.3
- * Verified Real Work: MindVault, Multi Vault, Campus Placement Management System,
- * Heart Disease Prediction, Code Debug Game, and Future Interns Internship.
  * ==========================================================================
  */
 
-// --- VERIFIED PROJECTS DATA (EXACTLY 5 REAL SOFTWARE PROJECTS) ---
+// --- FEATURED PROJECTS ---
 const DEEPIKA_PROJECTS = [
   {
-    id: 1,
+    title: "FreshLoop",
+    subtitle: "Food inventory, waste tracking, and surplus redistribution",
+    category: "Full-Stack Web",
+    spotlight: "Food Operations",
+    spotlightClass: "spotlight-featured",
+    spotlightIcon: "bi-basket-fill",
+    date: "2026",
+    bullets: [
+      {
+        icon: "bi-box-seam",
+        title: "Inventory and purchasing",
+        text: "Track stock movements, purchase orders, and ingredient batches with expiry dates."
+      },
+      {
+        icon: "bi-bar-chart-fill",
+        title: "Waste reporting",
+        text: "Record waste by ingredient and reason, and review it alongside purchasing and sales."
+      },
+      {
+        icon: "bi-people-fill",
+        title: "Surplus redistribution",
+        text: "Use Community Connect to coordinate surplus food donations with verified nonprofit partners."
+      }
+    ],
+    visualIcon: "bi-basket-fill",
+    visualText: "React and TypeScript frontend • Express API • MongoDB",
+    technologies: ["React", "TypeScript", "Node.js", "Express.js", "MongoDB"],
+    githubUrl: "https://github.com/vdeepika292007-gif/FreshLoop",
+    liveDemoUrl: "https://freshloop-app.vercel.app/",
+    liveDemoBtnText: "Open FreshLoop"
+  },
+  {
+    title: "MediTwin",
+    subtitle: "Personal health records and interactive anatomy education",
+    category: "Full-Stack Web",
+    spotlight: "Health Education",
+    spotlightClass: "spotlight-academic",
+    spotlightIcon: "bi-heart-pulse-fill",
+    date: "2026",
+    bullets: [
+      {
+        icon: "bi-file-earmark-medical",
+        title: "Health records",
+        text: "Organize personal health documents and visualize verified measurements over time."
+      },
+      {
+        icon: "bi-box",
+        title: "3D anatomy",
+        text: "Explore an interactive anatomical model for learning about the human body."
+      },
+      {
+        icon: "bi-journal-text",
+        title: "Lab terminology",
+        text: "Read plain-language explanations of lab terminology with source citations."
+      }
+    ],
+    visualIcon: "bi-heart-pulse-fill",
+    visualText: "React and TypeScript frontend • Python FastAPI • PostgreSQL",
+    technologies: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL"],
+    githubUrl: "https://github.com/vdeepika292007-gif/MediTwin"
+  },
+  {
     title: "MindVault",
     subtitle: "Personal Knowledge Management System • PHP & MySQL",
     category: "Knowledge Management",
@@ -43,11 +102,9 @@ const DEEPIKA_PROJECTS = [
     visualIcon: "bi-database-fill-check",
     visualText: "PHP Server Scripting • MySQL Relational Database • Session Authentication • Secure CRUD Operations",
     technologies: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
-    githubUrl: "https://github.com/vdeepika292007-gif/MindVault",
-    hasLiveDemo: false
+    githubUrl: "https://github.com/vdeepika292007-gif/MindVault"
   },
   {
-    id: 2,
     title: "Multi Vault",
     subtitle: "Personal Knowledge Workspace • React, Node.js, Express & MongoDB",
     category: "Knowledge Management",
@@ -80,11 +137,9 @@ const DEEPIKA_PROJECTS = [
     visualIcon: "bi-diagram-2-fill",
     visualText: "React SPA • Node.js & Express REST API • MongoDB / Mongoose • Interactive Knowledge Graph",
     technologies: ["React", "Node.js", "Express.js", "MongoDB", "Mongoose", "Vite"],
-    githubUrl: "https://github.com/vdeepika292007-gif/Multi-Vault-New-Version",
-    hasLiveDemo: false
+    githubUrl: "https://github.com/vdeepika292007-gif/Multi-Vault-New-Version"
   },
   {
-    id: 3,
     title: "Campus Placement Management System",
     subtitle: "Institutional Placement Platform • Next.js, TypeScript, Prisma & PostgreSQL",
     category: "Full-Stack Web",
@@ -117,11 +172,9 @@ const DEEPIKA_PROJECTS = [
     visualIcon: "bi-building-check",
     visualText: "Next.js App Router • TypeScript • Prisma ORM • PostgreSQL Database • Student & Admin RBAC",
     technologies: ["Next.js", "TypeScript", "Prisma ORM", "PostgreSQL", "Tailwind CSS"],
-    githubUrl: "https://github.com/vdeepika292007-gif/campus-placement-management-system",
-    hasLiveDemo: false
+    githubUrl: "https://github.com/vdeepika292007-gif/campus-placement-management-system"
   },
   {
-    id: 4,
     title: "Heart Disease Prediction",
     subtitle: "Cardiovascular Health Diagnostics • Scikit-Learn & Gaussian Naive Bayes",
     category: "Machine Learning",
@@ -155,12 +208,10 @@ const DEEPIKA_PROJECTS = [
     visualText: "Python ML Pipeline • Scikit-Learn GaussianNB • Pandas & NumPy • Flask Deployment • Live Lab Calculator",
     technologies: ["Python", "Scikit-Learn", "Gaussian Naive Bayes", "Pandas", "Flask"],
     githubUrl: "https://github.com/vdeepika292007-gif/heart-disease-prediction",
-    hasLiveDemo: true,
     liveDemoTab: "pane-ml",
     liveDemoBtnText: "Launch ML Risk Calculator"
   },
   {
-    id: 5,
     title: "Code Debug Game",
     subtitle: "Interactive Coding Practice Application & Socratic Debugging Arcade",
     category: "Interactive Practice",
@@ -194,7 +245,6 @@ const DEEPIKA_PROJECTS = [
     visualText: "Python & Streamlit Frontend • Ace Code Editor • SQLite Persistence • In-Browser Live Arcade",
     technologies: ["Python", "Streamlit", "HTML5", "CSS3", "SQLite"],
     githubUrl: "https://github.com/vdeepika292007-gif/Code-Debug-Game",
-    hasLiveDemo: true,
     liveDemoTab: "pane-game",
     liveDemoBtnText: "Play Debug Arcade"
   }
@@ -473,7 +523,7 @@ function enhanceIntro() {
             <span class="intro-tag tag-blue">Future Interns</span>
           </div>
           <p class="intro-item-desc">
-            Data Analyst Intern at <strong>Future Interns</strong>, delivering business sales analytics, customer churn analysis, and marketing campaign conversion funnels.
+            Data Analyst Intern at <strong>Future Interns</strong>, delivering business sales analytics, customer churn analysis, and marketing campaign conversion analysis.
           </p>
         </div>
       </div>
@@ -498,7 +548,7 @@ function enhanceIntro() {
     <!-- Quick Action Buttons Row -->
     <div class="intro-card-actions">
       <a href="#projects" class="intro-btn-primary" id="exploreProjectsBtn">
-        <span>Explore 5 Software Projects</span>
+        <span>Explore Projects</span>
         <i class="bi bi-arrow-down-circle-fill"></i>
       </a>
       <a href="./Deepika_V_Resume.pdf" download="Deepika_V_Resume.pdf" class="intro-btn-secondary">
@@ -525,7 +575,6 @@ function enhanceIntro() {
 /**
  * ==========================================================================
  * 3. PROJECTS SHOWCASE ENHANCER & INTERACTIVE SEARCH / FILTER ENGINE
- * Displays ONLY the 5 verified software projects.
  * Dedicated Internship Showcase for Future Interns.
  * ==========================================================================
  */
@@ -561,133 +610,127 @@ function enhanceProjects() {
   const projectBlocks = [...document.querySelectorAll(".projectBlock")].filter(
     block => !block.parentElement.closest(".projectBlock")
   );
-  if (!projectBlocks || projectBlocks.length === 0) return;
+  // The first five template sections supplied cards before the carousel.
+  // The sixth section still hosts the internship independently of the card count.
+  const internshipBlock = projectBlocks[5];
+  if (!internshipBlock?.querySelector(".projectBlock__informations")) return;
 
   // 1. Enhance Section Header (above project 0)
   const titleBlock = document.querySelector(".projectBlock__title");
-  if (titleBlock && !titleBlock.querySelector(".deepika-section-header")) {
-    titleBlock.innerHTML = `
-      <div class="deepika-section-header">
-        <!-- Eyebrow Badge -->
-        <div class="deepika-section-eyebrow">
-          <i class="bi bi-sparkles"></i>
-          <span>Verified Software Portfolio &amp; Machine Learning</span>
+  if (!titleBlock || titleBlock.querySelector(".project-carousel")) return;
+
+  titleBlock.innerHTML = `
+    <div class="deepika-section-header">
+      <!-- Eyebrow Badge -->
+      <div class="deepika-section-eyebrow">
+        <i class="bi bi-sparkles"></i>
+        <span>Verified Software Portfolio &amp; Machine Learning</span>
+      </div>
+
+      <!-- Heading -->
+      <h2 class="deepika-section-heading">Featured Projects &amp; Software Solutions</h2>
+
+      <!-- Lead Paragraph -->
+      <p class="deepika-section-lead">
+        Explore full-stack applications, machine learning projects, and interactive tools by <strong>Deepika V</strong>.
+      </p>
+
+      <!-- Interactive Header Quick Stats & Action Pills -->
+      <div class="deepika-header-stats">
+        <span class="stat-pill stat-count">
+          <i class="bi bi-folder-check text-primary"></i>
+          <span>${DEEPIKA_PROJECTS.length} Projects</span>
+        </span>
+        <button type="button" class="stat-pill stat-action" id="filterOnlyDemosBtn" title="Show only projects with live playable browser labs">
+          <i class="bi bi-lightning-charge-fill"></i>
+          <span>${DEEPIKA_PROJECTS.filter(project => project.liveDemoTab).length} Live Interactive Labs</span>
+        </button>
+        <button type="button" class="stat-pill stat-action" id="headerInternshipBtn" title="View Future Interns Data Analyst Internship">
+          <i class="bi bi-briefcase-fill text-teal"></i>
+          <span>Future Interns Internship</span>
+        </button>
+        <a href="https://github.com/vdeepika292007-gif" target="_blank" rel="noopener noreferrer" class="stat-pill stat-github">
+          <i class="bi bi-github"></i>
+          <span>@vdeepika292007-gif</span>
+          <i class="bi bi-box-arrow-up-right ms-1" style="font-size:0.75rem;"></i>
+        </a>
+      </div>
+
+      <!-- Interactive Real-Time Search Bar -->
+      <div class="deepika-search-wrap">
+        <div class="search-input-group">
+          <i class="bi bi-search search-icon"></i>
+          <input
+            type="text"
+            id="projectSearchInput"
+            class="deepika-search-input"
+            placeholder="Search projects by name, keyword, or tech (e.g. Next.js, PostgreSQL, Prisma, React, Python, MindVault)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" title="Clear search" style="display:none;">
+            <i class="bi bi-x-circle-fill"></i>
+          </button>
         </div>
-
-        <!-- Heading -->
-        <h2 class="deepika-section-heading">Featured Projects &amp; Software Solutions</h2>
-
-        <!-- Lead Paragraph -->
-        <p class="deepika-section-lead">
-          Explore actual software applications and machine learning models engineered by <strong>Deepika V</strong> across Personal Knowledge Management, College Infrastructure, Predictive Healthcare AI, and Interactive Coding Practice.
-        </p>
-
-        <!-- Interactive Header Quick Stats & Action Pills -->
-        <div class="deepika-header-stats">
-          <span class="stat-pill stat-count">
-            <i class="bi bi-folder-check text-primary"></i>
-            <span>5 Verified Software Projects</span>
-          </span>
-          <button type="button" class="stat-pill stat-action" id="filterOnlyDemosBtn" title="Show only projects with live playable browser labs">
-            <i class="bi bi-lightning-charge-fill"></i>
-            <span>2 Live Interactive Labs</span>
-          </button>
-          <button type="button" class="stat-pill stat-action" id="headerInternshipBtn" title="View Future Interns Data Analyst Internship">
-            <i class="bi bi-briefcase-fill text-teal"></i>
-            <span>Future Interns Internship</span>
-          </button>
-          <a href="https://github.com/vdeepika292007-gif" target="_blank" rel="noopener noreferrer" class="stat-pill stat-github">
-            <i class="bi bi-github"></i>
-            <span>@vdeepika292007-gif</span>
-            <i class="bi bi-box-arrow-up-right ms-1" style="font-size:0.75rem;"></i>
-          </a>
-        </div>
-
-        <!-- Interactive Real-Time Search Bar -->
-        <div class="deepika-search-wrap">
-          <div class="search-input-group">
-            <i class="bi bi-search search-icon"></i>
-            <input 
-              type="text" 
-              id="projectSearchInput" 
-              class="deepika-search-input" 
-              placeholder="Search projects by name, keyword, or tech (e.g. Next.js, PostgreSQL, Prisma, React, Python, MindVault)..." 
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <button type="button" id="clearSearchBtn" class="search-clear-btn" title="Clear search" style="display:none;">
-              <i class="bi bi-x-circle-fill"></i>
-            </button>
-          </div>
-          <div id="searchMatchStatus" class="search-match-status">
-            <i class="bi bi-check-circle-fill text-success me-1"></i>
-            <span>Showing all 5 projects</span>
-          </div>
-        </div>
-
-        <!-- Category Filter Tabs Navigation -->
-        <div class="deepika-filter-nav" role="tablist">
-          <button type="button" class="deepika-filter-btn active" data-filter="all">
-            <i class="bi bi-grid-fill"></i> All Projects (5)
-          </button>
-          <button type="button" class="deepika-filter-btn" data-filter="Knowledge Management">
-            <i class="bi bi-journal-bookmark-fill text-primary"></i> Knowledge Management (2)
-          </button>
-          <button type="button" class="deepika-filter-btn" data-filter="Full-Stack Web">
-            <i class="bi bi-building-check text-success"></i> Full-Stack Web (1)
-          </button>
-          <button type="button" class="deepika-filter-btn" data-filter="Machine Learning">
-            <i class="bi bi-heart-pulse-fill text-danger"></i> Machine Learning (1)
-          </button>
-          <button type="button" class="deepika-filter-btn" data-filter="Interactive Practice">
-            <i class="bi bi-controller text-info"></i> Interactive Practice (1)
-          </button>
+        <div id="searchMatchStatus" class="search-match-status">
+          <i class="bi bi-check-circle-fill text-success me-1"></i>
+          <span>Showing all ${DEEPIKA_PROJECTS.length} projects</span>
         </div>
       </div>
-    `;
 
-    // Connect header internship button
-    const headerInternshipBtn = titleBlock.querySelector("#headerInternshipBtn");
-    if (headerInternshipBtn) {
-      headerInternshipBtn.addEventListener("click", () => {
-        if (window.bootstrap) {
-          const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("internshipModal"));
-          modal.show();
-        }
-      });
-    }
+      <!-- Category Filter Tabs Navigation -->
+      <div class="deepika-filter-nav" role="tablist">
+        <button type="button" class="deepika-filter-btn active" data-filter="all">
+          <i class="bi bi-grid-fill"></i> All Projects (${DEEPIKA_PROJECTS.length})
+        </button>
+        <button type="button" class="deepika-filter-btn" data-filter="Knowledge Management">
+          <i class="bi bi-journal-bookmark-fill text-primary"></i> Knowledge Management (${DEEPIKA_PROJECTS.filter(project => project.category === "Knowledge Management").length})
+        </button>
+        <button type="button" class="deepika-filter-btn" data-filter="Full-Stack Web">
+          <i class="bi bi-building-check text-success"></i> Full-Stack Web (${DEEPIKA_PROJECTS.filter(project => project.category === "Full-Stack Web").length})
+        </button>
+        <button type="button" class="deepika-filter-btn" data-filter="Machine Learning">
+          <i class="bi bi-heart-pulse-fill text-danger"></i> Machine Learning (${DEEPIKA_PROJECTS.filter(project => project.category === "Machine Learning").length})
+        </button>
+        <button type="button" class="deepika-filter-btn" data-filter="Interactive Practice">
+          <i class="bi bi-controller text-info"></i> Interactive Practice (${DEEPIKA_PROJECTS.filter(project => project.category === "Interactive Practice").length})
+        </button>
+      </div>
+    </div>
+  `;
 
-    // Connect Interactive Filter & Search Engine
-    setupInteractiveFiltersAndSearch(titleBlock, projectBlocks);
+  // Connect header internship button
+  const headerInternshipBtn = titleBlock.querySelector("#headerInternshipBtn");
+  if (headerInternshipBtn) {
+    headerInternshipBtn.addEventListener("click", () => {
+      if (window.bootstrap) {
+        const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("internshipModal"));
+        modal.show();
+      }
+    });
   }
 
-  // 2. Enhance each individual block
-  projectBlocks.forEach((block, idx) => {
-    if (idx < DEEPIKA_PROJECTS.length) {
-      enhanceSingleProjectCard(block, idx);
-    } else if (idx === DEEPIKA_PROJECTS.length) {
-      enhanceInternshipBlock(block);
-    } else {
-      block.style.display = "none";
-    }
+  const host = projectBlocks[0];
+  host.classList.add("project-carousel-host");
+  host.closest(".wrapper")?.classList.add("project-carousel-layout");
+  projectBlocks.slice(1).forEach(block => {
+    if (block !== internshipBlock) block.classList.add("project-carousel-source");
   });
-  installProjectCarousel(projectBlocks, titleBlock);
+  enhanceInternshipBlock(internshipBlock);
+
+  const cards = DEEPIKA_PROJECTS.map(renderProjectCard);
+  const carousel = installProjectCarousel(cards, titleBlock);
+  setupInteractiveFiltersAndSearch(titleBlock, cards, carousel, internshipBlock);
 }
 
-function installProjectCarousel(blocks, titleBlock) {
-  if (!titleBlock || titleBlock.querySelector('.project-carousel')) return;
-  const cards = blocks.slice(0, 5).map(block => block._portfolioCard);
-  if (cards.some(card => !card)) return;
+function installProjectCarousel(cards, titleBlock) {
   const carousel = document.createElement('section');
   carousel.className = 'project-carousel';
   carousel.setAttribute('aria-label', 'Featured projects');
   carousel.innerHTML = `<div class="project-carousel__controls"><span>Explore the projects</span><div><button type="button" data-direction="-1" aria-label="Previous project">←</button><output aria-live="polite"></output><button type="button" data-direction="1" aria-label="Next project">→</button></div></div><div class="project-carousel__track" tabindex="0" role="region" aria-label="Project cards; use left and right arrow keys" data-lenis-prevent></div><div class="project-carousel__progress" aria-hidden="true"><span></span></div>`;
   const track = carousel.querySelector('.project-carousel__track');
-  cards.forEach((card, index) => {
-    track.append(card);
-    blocks[index].classList.add(index === 0 ? 'project-carousel-host' : 'project-carousel-source');
-  });
-  blocks[0].closest('.wrapper')?.classList.add('project-carousel-layout');
+  const indicator = carousel.querySelector('output');
+  track.append(...cards);
   titleBlock.append(carousel);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const visible = () => cards.filter(card => !card.hidden);
@@ -697,7 +740,8 @@ function installProjectCarousel(blocks, titleBlock) {
     const items = visible();
     active = items.reduce((best, card, i) => Math.abs(card.offsetLeft - track.scrollLeft) < Math.abs(items[best].offsetLeft - track.scrollLeft) ? i : best, 0);
     cards.forEach(card => card.classList.toggle('is-current', card === items[active]));
-    carousel.querySelector('output').textContent = items.length ? `${String(active + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}` : '0 / 0';
+    const position = items.length ? `${String(active + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}` : '0 / 0';
+    if (indicator.textContent !== position) indicator.textContent = position;
     carousel.querySelector('[data-direction="-1"]').disabled = !items.length || active === 0;
     carousel.querySelector('[data-direction="1"]').disabled = !items.length || active === items.length - 1;
     carousel.querySelector('.project-carousel__progress span').style.transform = `scaleX(${items.length ? (active + 1) / items.length : 0})`;
@@ -715,9 +759,10 @@ function installProjectCarousel(blocks, titleBlock) {
   carousel.addEventListener('projects:filter', () => { track.scrollTo({left:0, behavior:'instant'}); update(); });
   new ResizeObserver(update).observe(track);
   update();
+  return carousel;
 }
 
-function setupInteractiveFiltersAndSearch(titleBlock, projectBlocks) {
+function setupInteractiveFiltersAndSearch(titleBlock, cards, carousel, internshipBlock) {
   let currentCategory = "all";
   let currentSearchQuery = "";
   let onlyDemosFilter = false;
@@ -733,31 +778,16 @@ function setupInteractiveFiltersAndSearch(titleBlock, projectBlocks) {
     let matchCount = 0;
     let firstMatchCard = null;
 
-    projectBlocks.forEach((block, idx) => {
-      // If it's the internship block (idx === 5), keep visible unless searching for projects specifically
-      if (idx >= DEEPIKA_PROJECTS.length) {
-        if (idx === DEEPIKA_PROJECTS.length) {
-          if (onlyDemosFilter) {
-            block.style.display = "none";
-          } else if (currentCategory !== "all" && !q) {
-            block.style.display = "none";
-          } else if (q && !("future interns data analyst internship sales churn marketing power bi python pandas".includes(q))) {
-            block.style.display = "none";
-          } else {
-            block.style.display = "";
-          }
-        } else {
-          block.style.display = "none";
-        }
-        return;
-      }
+    const internshipMatches = q
+      ? "future interns data analyst internship sales churn marketing power bi python pandas".includes(q)
+      : currentCategory === "all";
+    internshipBlock.style.display = !onlyDemosFilter && internshipMatches ? "" : "none";
 
+    cards.forEach((card, idx) => {
       const data = DEEPIKA_PROJECTS[idx];
-      if (!data) return;
-
       let catMatch = true;
       if (onlyDemosFilter) {
-        catMatch = data.hasLiveDemo === true;
+        catMatch = Boolean(data.liveDemoTab);
       } else if (currentCategory !== "all") {
         catMatch = data.category.toLowerCase() === currentCategory.toLowerCase();
       }
@@ -777,23 +807,14 @@ function setupInteractiveFiltersAndSearch(titleBlock, projectBlocks) {
       }
 
       const isMatch = catMatch && searchMatch;
-      const card = block._portfolioCard || block.querySelector(".deepika-project-card");
-      if (card) card.hidden = !isMatch;
-
+      card.hidden = !isMatch;
       if (isMatch) {
         matchCount++;
-        block.classList.remove("deepika-project-hidden");
-        block.style.display = "";
-        if (!firstMatchCard && card) firstMatchCard = card;
-      } else {
-        block.classList.add("deepika-project-hidden");
-        block.style.display = "none";
+        firstMatchCard ??= card;
       }
     });
 
-    const host = document.querySelector(".project-carousel-host");
-    if (host) { host.classList.remove("deepika-project-hidden"); host.style.display = ""; }
-    document.querySelector(".project-carousel")?.dispatchEvent(new Event("projects:filter"));
+    carousel.dispatchEvent(new Event("projects:filter"));
 
     // Update clear button visibility
     if (clearBtn) {
@@ -803,14 +824,15 @@ function setupInteractiveFiltersAndSearch(titleBlock, projectBlocks) {
     // Update match status counter
     if (matchStatus) {
       if (matchCount === DEEPIKA_PROJECTS.length && !q && !onlyDemosFilter && currentCategory === "all") {
-        matchStatus.innerHTML = `<i class="bi bi-check-circle-fill text-success me-1"></i> <span>Showing all 5 projects</span>`;
+        matchStatus.innerHTML = `<i class="bi bi-check-circle-fill text-success me-1"></i> <span>Showing all ${DEEPIKA_PROJECTS.length} projects</span>`;
         matchStatus.style.color = "#4338ca";
       } else if (matchCount > 0) {
         const parts = [];
         if (onlyDemosFilter) parts.push("Playable Labs Only");
         if (currentCategory !== "all") parts.push(`"${currentCategory}"`);
         if (q) parts.push(`"${q}"`);
-        matchStatus.innerHTML = `<i class="bi bi-funnel-fill text-primary me-1"></i> <span>Showing ${matchCount} of ${DEEPIKA_PROJECTS.length} projects (${parts.join(" • ")})</span>`;
+        matchStatus.innerHTML = '<i class="bi bi-funnel-fill text-primary me-1"></i> <span></span>';
+        matchStatus.querySelector("span").textContent = `Showing ${matchCount} of ${DEEPIKA_PROJECTS.length} projects (${parts.join(" • ")})`;
         matchStatus.style.color = "#4338ca";
       } else {
         matchStatus.innerHTML = `<i class="bi bi-exclamation-circle-fill text-danger me-1"></i> <span>No projects match your filter. <button type="button" id="btnResetSearchInline" class="btn btn-sm btn-link p-0 text-decoration-underline" style="color:#4f46e5;font-weight:700;font-size:inherit;">Reset filter</button></span>`;
@@ -886,17 +908,7 @@ function setupInteractiveFiltersAndSearch(titleBlock, projectBlocks) {
 /**
  * Render Large, Attractive, Prominently Displayed Single Project Card
  */
-function enhanceSingleProjectCard(block, idx) {
-  const data = DEEPIKA_PROJECTS[idx];
-  if (!data) return;
-
-  const infoContainer = block.querySelector(".projectBlock__informations");
-  if (!infoContainer) return;
-
-  // Preserve cards, search state and handlers across unrelated DOM updates.
-  const existingCard = block._portfolioCard || infoContainer.querySelector(".deepika-project-card");
-  if (existingCard) return;
-
+function renderProjectCard(data, idx) {
   const card = document.createElement("div");
   card.className = "deepika-project-card";
   card.id = `project-card-${idx}`;
@@ -920,11 +932,16 @@ function enhanceSingleProjectCard(block, idx) {
     </span>
   `).join("");
 
-  const demoBtnHtml = data.hasLiveDemo ? `
+  const demoBtnHtml = data.liveDemoTab ? `
     <button type="button" class="deepika-btn-demo" data-demo-tab="${data.liveDemoTab}">
       <i class="bi bi-play-circle-fill text-warning"></i>
       <span>${data.liveDemoBtnText}</span>
     </button>
+  ` : data.liveDemoUrl ? `
+    <a href="${data.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="deepika-btn-demo">
+      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+      <span>${data.liveDemoBtnText}</span>
+    </a>
   ` : "";
 
   card.innerHTML = `
@@ -985,7 +1002,7 @@ function enhanceSingleProjectCard(block, idx) {
     </div>
   `;
 
-  if (data.hasLiveDemo) {
+  if (data.liveDemoTab) {
     const demoBtn = card.querySelector(".deepika-btn-demo");
     if (demoBtn) {
       demoBtn.addEventListener("click", (e) => {
@@ -1007,8 +1024,7 @@ function enhanceSingleProjectCard(block, idx) {
     }
   }
 
-  infoContainer.appendChild(card);
-  if (card.classList.contains("deepika-project-card")) block._portfolioCard = card;
+  return card;
 }
 
 /**
@@ -1153,7 +1169,6 @@ function enhanceInternshipBlock(block) {
   }
 
   infoContainer.appendChild(card);
-  if (card.classList.contains("deepika-project-card")) block._portfolioCard = card;
 }
 
 /**
