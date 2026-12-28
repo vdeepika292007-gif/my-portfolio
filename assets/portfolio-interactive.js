@@ -610,11 +610,10 @@ function enhanceProjects() {
   const projectBlocks = [...document.querySelectorAll(".projectBlock")].filter(
     block => !block.parentElement.closest(".projectBlock")
   );
-  if (!projectBlocks.length) return;
-
   // The first five template sections supplied cards before the carousel.
   // The sixth section still hosts the internship independently of the card count.
   const internshipBlock = projectBlocks[5];
+  if (!internshipBlock?.querySelector(".projectBlock__informations")) return;
 
   // 1. Enhance Section Header (above project 0)
   const titleBlock = document.querySelector(".projectBlock__title");
@@ -717,7 +716,7 @@ function enhanceProjects() {
   projectBlocks.slice(1).forEach(block => {
     if (block !== internshipBlock) block.classList.add("project-carousel-source");
   });
-  if (internshipBlock) enhanceInternshipBlock(internshipBlock);
+  enhanceInternshipBlock(internshipBlock);
 
   const cards = DEEPIKA_PROJECTS.map(renderProjectCard);
   const carousel = installProjectCarousel(cards, titleBlock);
@@ -730,6 +729,7 @@ function installProjectCarousel(cards, titleBlock) {
   carousel.setAttribute('aria-label', 'Featured projects');
   carousel.innerHTML = `<div class="project-carousel__controls"><span>Explore the projects</span><div><button type="button" data-direction="-1" aria-label="Previous project">←</button><output aria-live="polite"></output><button type="button" data-direction="1" aria-label="Next project">→</button></div></div><div class="project-carousel__track" tabindex="0" role="region" aria-label="Project cards; use left and right arrow keys" data-lenis-prevent></div><div class="project-carousel__progress" aria-hidden="true"><span></span></div>`;
   const track = carousel.querySelector('.project-carousel__track');
+  const indicator = carousel.querySelector('output');
   track.append(...cards);
   titleBlock.append(carousel);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -740,7 +740,8 @@ function installProjectCarousel(cards, titleBlock) {
     const items = visible();
     active = items.reduce((best, card, i) => Math.abs(card.offsetLeft - track.scrollLeft) < Math.abs(items[best].offsetLeft - track.scrollLeft) ? i : best, 0);
     cards.forEach(card => card.classList.toggle('is-current', card === items[active]));
-    carousel.querySelector('output').textContent = items.length ? `${String(active + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}` : '0 / 0';
+    const position = items.length ? `${String(active + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}` : '0 / 0';
+    if (indicator.textContent !== position) indicator.textContent = position;
     carousel.querySelector('[data-direction="-1"]').disabled = !items.length || active === 0;
     carousel.querySelector('[data-direction="1"]').disabled = !items.length || active === items.length - 1;
     carousel.querySelector('.project-carousel__progress span').style.transform = `scaleX(${items.length ? (active + 1) / items.length : 0})`;
@@ -777,12 +778,10 @@ function setupInteractiveFiltersAndSearch(titleBlock, cards, carousel, internshi
     let matchCount = 0;
     let firstMatchCard = null;
 
-    if (internshipBlock) {
-      const internshipMatches = q
-        ? "future interns data analyst internship sales churn marketing power bi python pandas".includes(q)
-        : currentCategory === "all";
-      internshipBlock.style.display = !onlyDemosFilter && internshipMatches ? "" : "none";
-    }
+    const internshipMatches = q
+      ? "future interns data analyst internship sales churn marketing power bi python pandas".includes(q)
+      : currentCategory === "all";
+    internshipBlock.style.display = !onlyDemosFilter && internshipMatches ? "" : "none";
 
     cards.forEach((card, idx) => {
       const data = DEEPIKA_PROJECTS[idx];

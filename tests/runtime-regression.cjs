@@ -141,6 +141,7 @@ async function until(expression, timeout = 45000) {
   await delay(1500);
   const state = await evaluate(`({ title: document.title, loops: window.__observerLoops, cards: document.querySelectorAll('.deepika-project-card').length, status: window.__DEEPIKA_3D_STATUS?.state, canonical: document.querySelector('link[rel=canonical]')?.href, image: document.querySelector('meta[property="og:image"]')?.content })`);
   assert.match(state.title, /Deepika/); assert.deepEqual(state.loops, []); assert.equal(state.cards, 7);
+  assert.equal(await evaluate('document.querySelectorAll(".deepika-internship-card").length'), 1);
   assert.deepEqual(await evaluate('[...document.querySelectorAll(".deepika-project-card .deepika-card-title")].map(el => el.textContent)'), ['FreshLoop', 'MediTwin', 'MindVault', 'Multi Vault', 'Campus Placement Management System', 'Heart Disease Prediction', 'Code Debug Game']);
   assert.ok(!state.canonical.includes('github.com/')); assert.ok(!state.image.includes('github.com/'));
   await evaluate('window.__heartbeat = 0; window.__heartbeatTimer = setInterval(() => window.__heartbeat++, 50)');
